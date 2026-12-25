@@ -46,7 +46,24 @@ class CityChangeActivity : AppCompatActivity() {
     }
 
     private fun loadCities(currentCity: String) {
-        // Thread（线程）是操作系统能够进行运算调度的最小单位。它被包含在进程之中，是进程中的实际运作单位.
+        /*
+        * Thread（线程）是操作系统能够进行运算调度的最小单位。它被包含在进程之中，是进程中的实际运作单位.
+
+          Thread {
+              // ① 在子线程执行：读文件 + JSON 解析（耗时操作）
+              val json = assets.open("cities.json")...
+              ...
+              // ② 切回主线程更新 UI
+              runOnUiThread { ... }
+          }.start()
+          等价于显式写法：
+          val thread = Thread(object : Runnable {
+              override fun run() {
+                  // 耗时操作
+              }
+          })
+          thread.start()
+        * */
         Thread {
             val list = try {
                 /*
@@ -113,6 +130,21 @@ class CityChangeActivity : AppCompatActivity() {
                         }
 
                 // 打开页面时默认选中当前正在显示的城市
+                /*
+                  ┌──────────────────┬────────────────────────────────────┬──────────┐
+                  │       函数        │                返回                 │ 找不到时  │
+                  ├──────────────────┼────────────────────────────────────┼──────────┤
+                  │ indexOfFirst { } │ 第一个匹配的下标                      │ -1       │
+                  ├──────────────────┼────────────────────────────────────┼──────────┤
+                  │ indexOf(element) │ 指定元素的下标                        │ -1       │
+                  ├──────────────────┼────────────────────────────────────┼──────────┤
+                  │ firstOrNull { }  │ 第一个匹配的元素                       │ null    │
+                  ├──────────────────┼────────────────────────────────────┼──────────┤
+                  │ find { }         │ 第一个匹配的元素（同 firstOrNull）      │ null     │
+                  ├──────────────────┼────────────────────────────────────┼──────────┤
+                  │ indexOfLast { }  │ 最后一个匹配的下标                     │ -1       │
+                  └──────────────────┴────────────────────────────────────┴──────────┘
+                * */
                 val index = cities.indexOfFirst { it.adcode == currentCity }
                 if (index >= 0) spinner.setSelection(index)
 

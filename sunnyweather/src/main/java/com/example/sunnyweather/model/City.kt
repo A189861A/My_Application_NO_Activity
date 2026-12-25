@@ -13,6 +13,7 @@ data class City(
 ) {
     // 下拉框显示的文字：直辖市/省份名和城市名重复时只显示一次
     val displayName: String
+        // contains：判断字符串是否包含另一个字符串。
         get() = if (province.contains(name) || name.contains(province)) {
             name
         } else {
