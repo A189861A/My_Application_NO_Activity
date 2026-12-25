@@ -14,7 +14,13 @@ class FullScreenVideoView @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : VideoView(context, attrs, defStyleAttr) {
+    /*
+    * onMeasure() 方法是 View 的一个重要方法，用于测量 View 的大小。
+    * */
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        /*
+        * MeasureSpec：
+        * */
         val width = MeasureSpec.getSize(widthMeasureSpec)
         val height = MeasureSpec.getSize(heightMeasureSpec)
         setMeasuredDimension(width, height)

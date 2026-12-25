@@ -46,6 +46,7 @@ class CityChangeActivity : AppCompatActivity() {
     }
 
     private fun loadCities(currentCity: String) {
+        // Thread（线程）是操作系统能够进行运算调度的最小单位。它被包含在进程之中，是进程中的实际运作单位.
         Thread {
             val list = try {
                 /*
@@ -77,7 +78,10 @@ class CityChangeActivity : AppCompatActivity() {
                 Log.e("CityChangeActivity", "load cities failed", e)
                 emptyList()
             }
-
+            /*
+            * runOnUiThread ：将一段代码切换到主线程执行，确保代码在主线程（UI线程）上执行。
+            * Android 的 UI 操作必须在主线程进行，否则会抛出 CalledFromWrongThreadException 异常。
+            * */
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 cities = list
@@ -92,9 +96,9 @@ class CityChangeActivity : AppCompatActivity() {
                 * ArrayAdapter(this, android.R.layout.simple_spinner_item, labels)
                     功能：创建一个数组适配器
                     参数：
-                    this：上下文（Context）
-                    android.R.layout.simple_spinner_item：Spinner 项的布局（默认的单行布局）
-                    labels：要显示的数据列表（通常是字符串列表）
+                        this：上下文（Context）
+                        android.R.layout.simple_spinner_item：Spinner 项的布局（默认的单行布局）
+                        labels：要显示的数据列表（通常是字符串列表）
                     返回：ArrayAdapter<String> 对象
                  *
                  * .apply { ... }

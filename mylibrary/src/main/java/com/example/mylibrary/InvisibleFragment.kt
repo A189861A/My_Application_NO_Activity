@@ -4,6 +4,7 @@ import android.content.pm.PackageManager
 import android.util.Log
 import androidx.fragment.app.Fragment
 import androidx.activity.result.contract.ActivityResultContracts
+
 /*
 * Fragment: （片段）是一种可以嵌入在 Activity 中的 UI 片段。
 *   - 允许您创建可重用的 UI 组件，这些组件可以独立于 Activity 运行。
@@ -14,7 +15,21 @@ import androidx.activity.result.contract.ActivityResultContracts
 class InvisibleFragment : Fragment() {
     // 可空的函数类型变量
     private var callback: ((Boolean, List<String>) -> Unit)? = null
+
     /*
+    * registerForActivityResult(contract, callback): 返回一个 ActivityResultLauncher<I> 启动器对象。
+    *
+      // 写法 A：lambda（本代码用的，也是尾随 lambda，所以能挪到括号外）
+      registerForActivityResult(contract) { permissions -> ... }
+
+      // 写法 B：显式对象（看清类型就用这个）
+      registerForActivityResult(contract, object : ActivityResultCallback<Map<String,
+      Boolean >> {
+          override fun onActivityResult(permissions: Map<String, Boolean>) { ... }
+      })
+
+
+    * contract: ActivityResultContracts.RequestMultiplePermissions()：这是一个系统提供的合约，用于请求多个权限。
     * registerForActivityResult: 处理从其他组件返回的结果.
     * 注册一个 ActivityResultLauncher启动器，用于处理 运行时 权限请求 的结果。
     * - ActivityResultContracts.RequestMultiplePermissions()：这是一个系统提供的合约，用于请求多个权限。
@@ -26,8 +41,13 @@ class InvisibleFragment : Fragment() {
     ) { permissions ->
         Log.d("InvisibleFragment", "$permissions")
         // 过滤出被拒绝的权限, 字符串列表，包含所有被拒绝的权限名称
+        // .toList() 通常是一个用于将其他数据结构（如数组、集合、流或序列）转换为列表。
         val deniedList = permissions.filter { !it.value }.keys.toList()
         Log.d("InvisibleFragment", "$deniedList")
+        /*
+        * .isEmpty()主要用于检查字符串或集合（如列表、集合、映射等）是否为空。
+        * 如果字符串或集合为空，则返回 true；否则返回 false。
+        * */
         val allGranted = deniedList.isEmpty() // 布尔值，表示是否所有权限都被授予
         /*
         * - ?. ：Kotlin 的安全调用操作符，只有当 callback 不为 null 时才会执行后面的操作.
@@ -36,6 +56,7 @@ class InvisibleFragment : Fragment() {
         **/
         callback?.let { it(allGranted, deniedList) }
     }
+
     /*
     * 启动运行时权限请求。
     * - cb: (Boolean, List<String>) -> Unit：权限请求结果的回调函数，参数为
