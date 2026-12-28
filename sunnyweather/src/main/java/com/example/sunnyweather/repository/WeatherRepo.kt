@@ -16,8 +16,23 @@ class WeatherRepo {
         * 表示传入的参数，即城市名称。
         * */
         ApiService.getWeather(city) {
+            Log.e("--response--", it)
             if (it.isEmpty()) {
                 callback(null)
+                /*
+              ┌─────────────┬─────────────────────────────────────────┬───────────────────────┐
+              │    写法      │                  含义                    │       适用场景        │
+              ├─────────────┼─────────────────────────────────────────┼───────────────────────┤
+              │ return（裸  │ 从外层函数返回（非局部返回 non-local          │ 只允许在 inline        │
+              │ return）    │ return）                                │ 函数的 lambda 里（如    │
+              │             │                                         │ observe、let）        │
+              ├─────────────┼─────────────────────────────────────────┼───────────────────────┤
+              │             │                                         │ 任何 lambda，尤其是     │
+              │ return@标签  │ 只从 lambda                              │ Thread{}、           │
+              │             │ 自己返回（局部返回），外层函数继续执行          │ runOnUiThread {}     │
+              │             │                                         │ 这种非 inline 的       │
+              └─────────────┴─────────────────────────────────────────┴───────────────────────┘
+                * */
                 return@getWeather // 只退出当前的 lambda，继续执行后面的代码，不结束外层函数
             }
             try {
@@ -32,6 +47,8 @@ class WeatherRepo {
                 * - 高德失败时返回 {"status":"0","info":"INVALID_PARAMS",...}，是合法 JSON，
                 *   解析出来 status 为 "0"、lives 为 null。
                 * - 所以这里校验 status 和 lives，不合法就交给上层按失败处理。
+                *
+                * isNullOrEmpty：判断字符串是否为空或 null。通常会返回布尔值 true，否则返回 false。
                 * */
                 if (data != null && data.status == "1" && !data.lives.isNullOrEmpty()) {
                     callback(data)

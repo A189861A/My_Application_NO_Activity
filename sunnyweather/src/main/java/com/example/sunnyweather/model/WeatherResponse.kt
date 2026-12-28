@@ -48,3 +48,27 @@ data class Live(
     val humidity: String? = null,    // 湿度
     val reporttime: String? = null   // 发布时间
 )
+
+/*
+{
+    "status": "1",
+    "count": "1",
+    "info": "OK",
+    "infocode": "10000",
+    "lives": [
+        {
+            "province": "北京",
+            "city": "北京城区",
+            "adcode": "110100",
+            "weather": "晴",
+            "temperature": "5",
+            "winddirection": "西南",
+            "windpower": "≤3",
+            "humidity": "23",
+            "reporttime": "2026-12-28 16:04:11",
+            "temperature_float": "5.0",
+            "humidity_float": "23.0"
+        }
+    ]
+}
+* */

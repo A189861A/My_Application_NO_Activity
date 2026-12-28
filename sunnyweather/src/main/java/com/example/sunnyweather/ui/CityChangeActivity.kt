@@ -38,6 +38,10 @@ class CityChangeActivity : AppCompatActivity() {
             // getOrNull: 获取集合中指定索引的元素,如果下标越界，返回 null
             val city = cities.getOrNull(spinner.selectedItemPosition) ?: return@setOnClickListener
             val intent = Intent()
+            /*
+             putExtra(key, value) = 往 Intent 这个"包裹"里塞一份 key-value
+             数据，随页面跳转（startActivity）或结果回传（setResult）一起交给对方；
+            * */
             intent.putExtra("city", city.adcode) // 把 adcode 放入 Intent
             setResult(RESULT_OK, intent)
             //关闭当前页面，回到父页面

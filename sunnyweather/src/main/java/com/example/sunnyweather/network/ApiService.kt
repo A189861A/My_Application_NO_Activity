@@ -28,12 +28,14 @@ object ApiService {
         *   HTTP 网络请求框架,是一个 HTTP 客户端，它封装了 HTTP 协议的细节，使得开发者可以更方便地进行网络请求
         *   默认使用 GET 方法
         * Request: HTTP 请求对象，包含了请求的 URL、请求头、请求体等信息。
-            Request.Builder()
+            Request.Builder() //
              .url(...)        // ① 必填：目标地址
              .get()           // ② 请求方法（GET 是默认，可省略）
-             .header(...)     // ③ 可选：请求头
+             .header(...)     // ③ 可选：设置请求头，覆盖同名头
+             .addHeader(name, value)  // 可选：添加请求头，追加不覆盖
+             .tag()           // 可选：设置请求标签，用于取消请求
              .post(body)      // ④ POST 时的请求体
-             .build()         // ⑤ 生成不可变的 Request
+             .build()         // ⑤ 生成最终的 不可变的 Request 对象
 
         * */
         val client = OkHttpClient()
@@ -46,6 +48,7 @@ object ApiService {
         Thread {
             try {
                 // OkHttp 同步请求必须放 Thread 子线程
+                // execute() --> 同步发送; enqueue -->  异步发送
                 val response = client.newCall(request).execute()
                 val result = response.body?.string() ?: ""
                 callback(result)

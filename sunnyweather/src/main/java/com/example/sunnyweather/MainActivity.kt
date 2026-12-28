@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
     * 返回一个 ActivityResultLauncher 对象 (启动器)，你通过这个对象的 launch() 方法来触发跳转。
     *
     * 第一个参数：ActivityResultContracts.StartActivityForResult()
-    *   这是一个预定义的协定，用于启动一个 Activity 并等待其返回结果。
+    *   这是一个预定义的协定，用于*启动*一个 Activity 并等待其返回结果。
     *
     * 第二个参数：{ result -> ... }
     *   这是一个 Lambda 表达式，用于处理子页面返回的结果。
