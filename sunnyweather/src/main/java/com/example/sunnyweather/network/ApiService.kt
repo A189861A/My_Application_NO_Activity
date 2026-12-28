@@ -28,6 +28,13 @@ object ApiService {
         *   HTTP 网络请求框架,是一个 HTTP 客户端，它封装了 HTTP 协议的细节，使得开发者可以更方便地进行网络请求
         *   默认使用 GET 方法
         * Request: HTTP 请求对象，包含了请求的 URL、请求头、请求体等信息。
+            Request.Builder()
+             .url(...)        // ① 必填：目标地址
+             .get()           // ② 请求方法（GET 是默认，可省略）
+             .header(...)     // ③ 可选：请求头
+             .post(body)      // ④ POST 时的请求体
+             .build()         // ⑤ 生成不可变的 Request
+
         * */
         val client = OkHttpClient()
         // 构建一个包含了目标 URL 的 HTTP 请求对象

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置（network_security_config）：
+  - 用于声明 App 信任哪些 CA 证书、是否允许明文 HTTP 等网络策略。
+  - 在 AndroidManifest.xml 的 <application> 标签中通过
+    android:networkSecurityConfig="@xml/network_security_config" 引用本文件。
+
+  背景：
+  Android 7.0（API 24）之后，系统默认【不再信任】用户在设备上手动安装的 CA 证书，
+  只信任系统预置证书。这会导致在以下场景访问 HTTPS 接口时报
+  "Trust anchor for certification path not found"：
+    1. 使用 Charles / Fiddler 抓包（HTTPS 被中间人重签证书）；
+    2. 公司网络代理 / VPN 对 HTTPS 流量做 TLS 拦截。
+
+  解决方式：
+  <debug-overrides> 只对 debug 构建生效（release 包不受影响），
+  声明 debug 包同时信任【系统证书】和【用户安装的证书】。
+-->
+<network-security-config>
+    <!-- debug 构建专用覆盖：信任系统 CA + 用户 CA -->
+    <debug-overrides>
+        <trust-anchors>
+            <!-- 系统预置 CA（正常 HTTPS 网站所需的信任基础） -->
+            <certificates src="system" />
+            <!-- 用户在设备上手动安装的 CA（抓包工具 / 公司代理签发的证书） -->
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
