@@ -19,7 +19,7 @@ class MainActivity12 : AppCompatActivity() {
 
         val inputText = load()
         val editText = findViewById<android.widget.EditText>(R.id.editText)
-        if(inputText.isNotEmpty()) {
+        if (inputText.isNotEmpty()) {
             editText.setText(inputText)
             editText.setSelection(inputText.length)
         }
@@ -39,7 +39,8 @@ class MainActivity12 : AppCompatActivity() {
             * openFileOutput：用于在应用的 内部存储（私有目录） 中创建 / 打开一个文件并返回 FileOutputStream 输出流
             * MODE_PRIVATE：表示创建文件时如果文件已存在则覆盖
             *
-            * OutputStreamWriter：将字节流转换为字符流，以便写入字符数据
+            * OutputStreamWriter：将字节流转换为字符流，以便写入字符数据（字符转字节）
+            * BufferedWriter：提供缓冲功能，提高写入效率.
             * */
             val fileOutputStream = openFileOutput("data", MODE_PRIVATE)
             val writer = BufferedWriter(OutputStreamWriter(fileOutputStream))

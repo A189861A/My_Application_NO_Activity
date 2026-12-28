@@ -71,11 +71,11 @@ class MainActivity16 : AppCompatActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        when 是 Kotlin 中的条件分支语句，类似于 Java 中的 switch-case
         when (requestCode) {
-            1 -> {
+            1 -> {   // ← 对上号了：这是当初 requestCode = 1 的那次申请的结果
                 if (grantResults.isNotEmpty() &&
                     grantResults[0] == PackageManager.PERMISSION_GRANTED //检查第一个权限（即 CALL_PHONE）是否被用户授予。
                 ) {
-                    call()
+                    call() // 用户允许 → 打电话
                 } else {
                     Toast.makeText(
                         this, "You denied the permission",
