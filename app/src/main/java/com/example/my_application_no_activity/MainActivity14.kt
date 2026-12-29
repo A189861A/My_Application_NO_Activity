@@ -18,12 +18,17 @@ class MainActivity14 : AppCompatActivity() {
         setContentView(R.layout.activity_main14)
 
         /*
-        * getPreferences() 是 Activity 类提供的一个简化版 SharedPreferences 获取方法，
-        * 本质上还是获取 SharedPreferences 实例，但它是「当前 Activity 专用」的轻量级写法。
+        * SharedPreferences：保存应用程序的各种偏好设置和简单的配置信息。
+                路径一般在 `/data/data/包名/shared_prefs/`,默认应用私有；官方现在推荐用 DataStore 替代它。
+        * getPreferences(int mode) 是 Activity 类提供的一个简化版 SharedPreferences 获取方法，
+                这个方法内部实际上调用了 getSharedPreferences(String name, int mode)，
+                其中传入的文件名是当前Activity的类名
+                本质上还是获取 SharedPreferences 实例,但它是「当前 Activity 专用」的轻量级写法。
         *核心特点：
-        *   无需指定 SharedPreferences 文件名，默认以当前 Activity 的类名作为文件名（比如 MainActivity 对应的文件是 MainActivity.xml）。
+        *   无需指定 SharedPreferences 文件名，默认以当前 Activity 的类名作为文件名,
+            （比如 MainActivity 对应的文件是 MainActivity.xml）。
         *适用场景：
-        *   仅需在单个 Activity 内部存储少量配置数据（如该页面的开关状态、输入框默认值），无需和其他 Activity 共享数据。
+        *   仅需在单个 Activity 内部存储少量配置数据（如该页面的开关状态、输入框默认值）,无需和其他 Activity 共享数据。
         * */
         val prefs = getPreferences(MODE_PRIVATE);
         val isRemember = prefs.getBoolean("remember_password", false)
@@ -66,9 +71,9 @@ class MainActivity14 : AppCompatActivity() {
                     * editor.clear() 是 Android SharedPreferences.Editor 接口中的一个方法，用于清除当前 SharedPreferences 文件中的所有数据。
                     * 必须调用 editor.apply() 或 editor.commit() 才会真正执行清除操作
                     * */
-                    editor.clear()
+                    editor.clear()// 清除数据
                 }
-                editor.apply()
+                editor.apply() // apply: 异步落盘，优先用; commit(): 同步落盘，阻塞线程
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
                 /*
@@ -80,8 +85,10 @@ class MainActivity14 : AppCompatActivity() {
                 * */
                 finish()
             } else {
-                Toast.makeText(this, "account or password is invalid",
-                    Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this, "account or password is invalid",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

@@ -49,6 +49,13 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.material3)
+
+    // DataStore：SharedPreferences 的替代方案，基于协程和 Flow，类型安全
+    implementation(libs.datastore.preferences)
+    // 协程（DataStore 的读写都是挂起函数 / Flow，必须依赖）
+    implementation(libs.kotlinx.coroutines.android)
+    // lifecycleScope：Activity 生命周期作用域，启动协程用
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
